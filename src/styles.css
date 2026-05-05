@@ -1,0 +1,209 @@
+:root {
+  color-scheme: dark;
+  --bg: #101015;
+  --bg-2: #181820;
+  --bg-3: #1f1f29;
+  --fg: #e5e7eb;
+  --muted: #94a3b8;
+  --accent: #7dd3fc;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --border: #2a2a35;
+  --radius: 6px;
+  --gap: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans",
+    "Noto Sans JP", sans-serif;
+  font-size: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+button {
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  background: #27273a;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+button.primary {
+  background: var(--accent);
+  color: #08131c;
+  border-color: transparent;
+  font-weight: 600;
+}
+button.ghost {
+  background: transparent;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.status { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.pill-ok { color: var(--ok); border-color: rgba(52,211,153,0.3); }
+.pill-warn { color: var(--warn); border-color: rgba(251,191,36,0.3); }
+
+.page {
+  padding: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+  width: 100%;
+}
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.page-header h1 { margin: 0; font-size: 20px; }
+
+.error {
+  background: rgba(248,113,113,0.1);
+  border: 1px solid rgba(248,113,113,0.3);
+  color: var(--danger);
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+}
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 40px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+.muted { color: var(--muted); }
+
+.project-list {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.project-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+}
+.project-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  color: var(--fg);
+}
+.project-link strong { color: var(--fg); }
+.project-link .muted { font-size: 12px; }
+
+/* ─── Editor grid (PC) ─── */
+.editor-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr 280px;
+  grid-template-rows: 1fr 240px;
+  grid-template-areas:
+    "asset preview property"
+    "timeline timeline timeline";
+  gap: var(--gap);
+  padding: var(--gap);
+  height: calc(100vh - 41px); /* topbar 込み */
+}
+.panel {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  overflow: auto;
+}
+.panel header { margin-bottom: 8px; }
+.panel header h2 { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; }
+.panel-asset { grid-area: asset; }
+.panel-preview { grid-area: preview; display: flex; flex-direction: column; }
+.panel-property { grid-area: property; }
+.panel-timeline { grid-area: timeline; }
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.preview-header h2 { flex: 1; margin: 0; font-size: 14px; color: var(--fg); }
+.preview-canvas-placeholder {
+  flex: 1;
+  background: #06060a;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+/* ─── スマホ縦長 ─── */
+@media (max-width: 720px) {
+  .editor-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+      "preview"
+      "timeline";
+    height: calc(100vh - 41px);
+  }
+  .panel-asset, .panel-property {
+    display: none; /* M0 段階では非表示。M2 でタブ式に切替 */
+  }
+}
