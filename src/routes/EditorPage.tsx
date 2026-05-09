@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useProjectStore } from "@/state/projectStore";
 import { loadProject } from "@/storage/projectStore";
+import { VoicePanel } from "@/editor/voice/VoicePanel";
 
 export function EditorPage() {
   const { projectId } = useParams<{ projectId: string }>();
@@ -67,10 +68,7 @@ export function EditorPage() {
         </div>
       </section>
       <aside className="panel panel-property">
-        <header>
-          <h2>プロパティ</h2>
-        </header>
-        <p className="muted">クリップを選択するとここに編集 UI を表示します。</p>
+        <VoicePanel />
       </aside>
       <section className="panel panel-timeline">
         <header>

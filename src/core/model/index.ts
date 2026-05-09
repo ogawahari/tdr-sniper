@@ -128,20 +128,38 @@ export type AudioSource =
 
 export type RvcF0Method = "rmvpe" | "harvest" | "crepe" | "pm" | "fcpe";
 
+export type RvcFormantShift = {
+  enabled: boolean;
+  // Applio の --formant_qfrequency に対応 (基本周波数寄りの強さ)。
+  quefrency: number; // 0..16, 既定 1.0
+  // Applio の --formant_timbre に対応 (倍音側の強さ)。
+  timbre: number; // 0..16, 既定 1.0
+};
+
+export type RvcCleanAudio = {
+  enabled: boolean;
+  // Applio の --clean_strength。0..1。
+  strength: number;
+};
+
 export type RvcParams = {
   pitch: number; // semitones, default 0
+  formantShift: RvcFormantShift;
   f0Method: RvcF0Method;
   indexRatio: number; // 0..1, default 0.75
   protect: number; // 0..0.5, default 0.33
+  cleanAudio: RvcCleanAudio;
   // 任意: モデル付属 .index ファイル名 (なければブリッジ側で自動)
   indexName?: string;
 };
 
 export const DEFAULT_RVC_PARAMS: RvcParams = {
   pitch: 0,
+  formantShift: { enabled: false, quefrency: 1.0, timbre: 1.0 },
   f0Method: "rmvpe",
   indexRatio: 0.75,
   protect: 0.33,
+  cleanAudio: { enabled: false, strength: 0.5 },
 };
 
 export type AudioClip = ClipBase & {

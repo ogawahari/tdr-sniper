@@ -141,6 +141,11 @@ def make_app(applio_path: Path, origins: List[str]) -> FastAPI:
         index_ratio: float = Form(0.75),
         protect: float = Form(0.33),
         index_name: Optional[str] = Form(None),
+        formant_shifting: bool = Form(False),
+        formant_qfrequency: float = Form(1.0),
+        formant_timbre: float = Form(1.0),
+        clean_audio: bool = Form(False),
+        clean_strength: float = Form(0.5),
     ) -> FileResponse:
         models_list = _scan_models(applio_path)
         match = next((m for m in models_list if m["name"] == model), None)
@@ -173,6 +178,12 @@ def make_app(applio_path: Path, origins: List[str]) -> FastAPI:
                 "--f0_method", f0_method,
                 "--index_rate", str(index_ratio),
                 "--protect", str(protect),
+                # フラグはブール扱い: True/False を文字列で渡す Applio CLI の流儀に合わせる。
+                "--formant_shifting", "True" if formant_shifting else "False",
+                "--formant_qfrequency", str(formant_qfrequency),
+                "--formant_timbre", str(formant_timbre),
+                "--clean_audio", "True" if clean_audio else "False",
+                "--clean_strength", str(clean_strength),
             ]
             if index_path:
                 cmd += ["--index_path", index_path]

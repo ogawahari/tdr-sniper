@@ -51,14 +51,20 @@ export async function convertVoice(
   options: ConvertOptions,
 ): Promise<Blob> {
   const form = new FormData();
+  const p = options.params;
   form.append("audio", options.audio, "input.wav");
   form.append("model", options.modelName);
-  form.append("pitch", String(options.params.pitch));
-  form.append("f0_method", options.params.f0Method);
-  form.append("index_ratio", String(options.params.indexRatio));
-  form.append("protect", String(options.params.protect));
-  if (options.params.indexName) {
-    form.append("index_name", options.params.indexName);
+  form.append("pitch", String(p.pitch));
+  form.append("f0_method", p.f0Method);
+  form.append("index_ratio", String(p.indexRatio));
+  form.append("protect", String(p.protect));
+  form.append("formant_shifting", p.formantShift.enabled ? "true" : "false");
+  form.append("formant_qfrequency", String(p.formantShift.quefrency));
+  form.append("formant_timbre", String(p.formantShift.timbre));
+  form.append("clean_audio", p.cleanAudio.enabled ? "true" : "false");
+  form.append("clean_strength", String(p.cleanAudio.strength));
+  if (p.indexName) {
+    form.append("index_name", p.indexName);
   }
   const res = await fetch(joinUrl(baseUrl, "/infer"), {
     method: "POST",
