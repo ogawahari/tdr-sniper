@@ -116,7 +116,33 @@ export type VideoClip = ClipBase & {
 export type AudioSource =
   | { kind: "tts"; speakerId: number; text: string; queryHash: string }
   | { kind: "recording"; recordingAssetId: Id }
-  | { kind: "imported" };
+  | { kind: "imported" }
+  // RVC: 録音した素声を Applio で変換した結果。再生は変換後 wav を使い、
+  // リップシンク解析は originalRecordingAssetId(素声)に対して行う。
+  | {
+      kind: "rvc";
+      originalRecordingAssetId: Id;
+      modelName: string;
+      params: RvcParams;
+    };
+
+export type RvcF0Method = "rmvpe" | "harvest" | "crepe" | "pm" | "fcpe";
+
+export type RvcParams = {
+  pitch: number; // semitones, default 0
+  f0Method: RvcF0Method;
+  indexRatio: number; // 0..1, default 0.75
+  protect: number; // 0..0.5, default 0.33
+  // 任意: モデル付属 .index ファイル名 (なければブリッジ側で自動)
+  indexName?: string;
+};
+
+export const DEFAULT_RVC_PARAMS: RvcParams = {
+  pitch: 0,
+  f0Method: "rmvpe",
+  indexRatio: 0.75,
+  protect: 0.33,
+};
 
 export type AudioClip = ClipBase & {
   assetId: Id;
